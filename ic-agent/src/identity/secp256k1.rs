@@ -42,7 +42,10 @@ impl Secp256k1Identity {
 
         for pem in pem::parse_many(contents)? {
             if pem.tag() == EC_PARAMETERS && pem.contents() != SECP256K1 {
-                return Err(PemError::UnsupportedKeyCurve(pem.contents().to_vec()));
+                return Err(PemError::UnsupportedKeyCurve(
+                    "secp256k1".to_string(),
+                    pem.contents().to_vec(),
+                ));
             }
 
             if pem.tag() != EcPrivateKey::PEM_LABEL {
